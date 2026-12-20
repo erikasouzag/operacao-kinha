@@ -74,8 +74,20 @@
   </div>
 </section>
 
-  <nav class="tabs" aria-label="Seções do site">
+<section class="workspace-switcher" aria-label="Ambiente de estudos">
+  <span class="workspace-switcher-label">AMBIENTE DE ESTUDO</span>
+  <div class="workspace-switcher-options">
+    <button type="button" class="workspace-option" data-workspace="general">
+      Geral
+    </button>
+    <button type="button" class="workspace-option" data-workspace="pcto">
+      PCTO — Oficial Investigador
+    </button>
+  </div>
+</section>
+<nav class="tabs" aria-label="Seções do site">
     <button class="tab active" data-tab="timer">◷ Cronômetro</button><button class="tab" data-tab="dashboard">◔ Painel</button><button class="tab" data-tab="questions">☷ Questões</button><button class="tab" data-tab="review">↻ Revisões</button>
+    <button class="tab pcto-only-tab" data-tab="curriculum" data-pcto-only="true">Disciplinas</button>
   </nav>
   <section id="page-timer" class="page active">
     <div class="main-grid">
@@ -150,7 +162,7 @@
 
   <p id="subjectMessage" class="hint" aria-live="polite"></p>
 </div>
-        <div class="form-row"><label for="goal">META DIÁRIA</label><select id="goal"><option value="30">30 minutos</option><option value="1">1 hora</option><option value="2">2 horas</option><option value="3" selected>3 horas</option><option value="4">4 horas</option><option value="5">5 horas</option><option value="6">6 horas</option><option value="8">8 horas</option></select></div>
+        <div class="form-row"><label for="goal">META DIÁRIA</label><select id="goal"><option value="0.5">30 minutos</option><option value="1">1 hora</option><option value="2">2 horas</option><option value="3" selected>3 horas</option><option value="4">4 horas</option><option value="5">5 horas</option><option value="6">6 horas</option><option value="8">8 horas</option></select></div>
         <p id="timerHint" class="hint">Escolha a matéria e inicie sua sessão.</p>
       </article>
       <aside class="panel mission-panel"><p class="eyebrow">RESUMO DA MISSÃO</p><h2>Seu progresso</h2>
@@ -336,6 +348,11 @@
           </select>
         </div>
         <div class="form-row">
+          <label for="flashcardTopic">ASSUNTO</label>
+          <input id="flashcardTopic" list="flashcardTopicSuggestions" maxlength="100" required placeholder="Ex.: Princípios">
+          <datalist id="flashcardTopicSuggestions"></datalist>
+        </div>
+        <div class="form-row">
           <label for="flashcardFront">PERGUNTA / FRENTE DO CARTÃO</label>
           <textarea id="flashcardFront" maxlength="400" required placeholder="Ex.: O que é erro de tipo essencial?"></textarea>
         </div>
@@ -355,7 +372,13 @@
           <option value="all">Todas as matérias</option>
         </select>
       </div>      <div class="form-row">
-  <label for="flashcardStatusFilter">SITUAÇÃO DOS CARTÕES</label>
+        <label for="flashcardTopicFilter">ESTUDAR POR ASSUNTO</label>
+        <select id="flashcardTopicFilter">
+          <option value="all">Todos os assuntos</option>
+        </select>
+      </div>
+      <div class="form-row">
+        <label for="flashcardStatusFilter">SITUAÇÃO DOS CARTÕES</label>
   <select id="flashcardStatusFilter">
     <option value="all">Todas as situações</option>
     <option value="new">Novos</option>
@@ -371,6 +394,27 @@
       <p class="muted">Em breve: criação automática de cartões a partir dos seus resumos.</p>
     </article>
   </div></section>
+<section id="page-curriculum" class="page pcto-only-page" data-pcto-only="true">
+  <div class="curriculum-header panel">
+    <p class="eyebrow">EDITAL PCTO • OFICIAL INVESTIGADOR</p>
+    <h2>Controle do edital</h2>
+    <p class="muted">Acompanhe sua evolução em cada disciplina e tópico do conteúdo programático.</p>
+    <div class="curriculum-overall">
+      <div class="curriculum-overall-label">
+        <strong>Progresso geral</strong>
+        <span id="curriculumOverallText">0 de 0 tópicos concluídos</span>
+      </div>
+      <div class="curriculum-progress-track">
+        <span id="curriculumOverallBar"></span>
+      </div>
+    </div>
+  </div>
+
+  <div class="curriculum-summary" id="curriculumSummary"></div>
+  <div class="curriculum-subjects" id="curriculumSubjects">
+    <div class="panel empty">Carregando disciplinas...</div>
+  </div>
+</section>
   <footer><strong>RUMO À FARDA</strong><span>DISCIPLINA • FOCO • CONQUISTA</span></footer>
 </main>
 
@@ -537,6 +581,7 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="supabase.js"></script>
 <script src="auth.js"></script>
+<script src="pcto-edital.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

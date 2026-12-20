@@ -477,7 +477,7 @@ if (logoutButton) {
     logoutButton.textContent = 'SAINDO...';
 
     try {
-      const { error } = await supabaseClient.auth.signOut();
+      const { error } = await supabaseClient.auth.signOut({ scope: 'local' });
 
       if (error) throw error;
     } catch (error) {

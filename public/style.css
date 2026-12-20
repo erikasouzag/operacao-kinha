@@ -3991,13 +3991,56 @@ html[data-theme="light"] #flashcardForm textarea {
 
 /* FLASHCARDS - CARTAO DE ESTUDO */
 .flashcard-progress {
-  display: flex;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 8px;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 12px;
   margin: 0 0 12px;
   color: var(--muted);
   font-size: 11px;
+}
+
+.flashcard-count {
+  justify-self: start;
+}
+
+.flashcard-identification {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 7px;
+  min-width: 0;
+}
+
+.flashcard-topic-label {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 9px;
+  border: 1px solid #456b91;
+  border-radius: 3px;
+  color: #a9c9e8;
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.flashcard-status {
+  justify-self: end;
+  text-align: right;
+}
+
+@media (max-width: 520px) {
+  .flashcard-progress {
+    grid-template-columns: 1fr auto;
+    row-gap: 10px;
+  }
+
+  .flashcard-identification {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    justify-content: flex-start;
+  }
 }
 
 .flashcard-card {
@@ -4059,18 +4102,22 @@ html[data-theme="light"] .flashcard-card {
 
 /* CORES DOS FLASHCARDS POR MATERIA */
 .flashcard-card.subject-constitutional { background:#1b3048; border-color:#456b91; }
-.flashcard-card.subject-penal { background:#20372f; border-color:#527866; }
-.flashcard-card.subject-administrative { background:#293744; border-color:#647d91; }
-.flashcard-card.subject-portuguese { background:#3b3022; border-color:#806b49; }
-.flashcard-card.subject-logic { background:#382b3d; border-color:#765d80; }
-.flashcard-card.subject-informatics { background:#1d353b; border-color:#4d7880; }
-.flashcard-card.subject-legislation { background:#343a27; border-color:#737b50; }
-.flashcard-card.subject-writing { background:#3b302b; border-color:#80685b; }
+.flashcard-card.subject-penal { background:#40252d; border-color:#92515e; }
+.flashcard-card.subject-administrative { background:#263746; border-color:#668da8; }
+.flashcard-card.subject-portuguese { background:#40351f; border-color:#9a8048; }
+.flashcard-card.subject-logic { background:#352b45; border-color:#79639a; }
+.flashcard-card.subject-informatics { background:#1e393b; border-color:#4d8585; }
+.flashcard-card.subject-legislation { background:#343b27; border-color:#78834f; }
+.flashcard-card.subject-writing { background:#422d29; border-color:#98695c; }
 
 .flashcard-card.subject-custom-blue { background:#1b3048; border-color:#456b91; }
-.flashcard-card.subject-custom-green { background:#20372f; border-color:#527866; }
-.flashcard-card.subject-custom-ochre { background:#3b3022; border-color:#806b49; }
-.flashcard-card.subject-custom-plum { background:#382b3d; border-color:#765d80; }
+.flashcard-card.subject-custom-red { background:#40252d; border-color:#92515e; }
+.flashcard-card.subject-custom-cyan { background:#263746; border-color:#668da8; }
+.flashcard-card.subject-custom-gold { background:#40351f; border-color:#9a8048; }
+.flashcard-card.subject-custom-purple { background:#352b45; border-color:#79639a; }
+.flashcard-card.subject-custom-teal { background:#1e393b; border-color:#4d8585; }
+.flashcard-card.subject-custom-olive { background:#343b27; border-color:#78834f; }
+.flashcard-card.subject-custom-coral { background:#422d29; border-color:#98695c; }
 
 .flashcard-subject-label {
   display:inline-block;
@@ -4083,16 +4130,282 @@ html[data-theme="light"] .flashcard-card {
 
 .flashcard-subject-label.subject-constitutional,
 .flashcard-subject-label.subject-custom-blue { color:#8db8e5; }
-.flashcard-subject-label.subject-penal,
-.flashcard-subject-label.subject-custom-green { color:#9bc5a9; }
-.flashcard-subject-label.subject-administrative { color:#a9bdcc; }
-.flashcard-subject-label.subject-portuguese,
-.flashcard-subject-label.subject-custom-ochre { color:#d5b982; }
-.flashcard-subject-label.subject-logic,
-.flashcard-subject-label.subject-custom-plum { color:#c3a5cf; }
-.flashcard-subject-label.subject-informatics { color:#8fc3c9; }
-.flashcard-subject-label.subject-legislation { color:#b8c28a; }
-.flashcard-subject-label.subject-writing { color:#c8aa98; }
 
+.flashcard-subject-label.subject-penal,
+.flashcard-subject-label.subject-custom-red { color:#e59aa5; }
+
+.flashcard-subject-label.subject-administrative,
+.flashcard-subject-label.subject-custom-cyan { color:#a9c9df; }
+
+.flashcard-subject-label.subject-portuguese,
+.flashcard-subject-label.subject-custom-gold { color:#e4c17e; }
+
+.flashcard-subject-label.subject-logic,
+.flashcard-subject-label.subject-custom-purple { color:#c3a5e5; }
+
+.flashcard-subject-label.subject-informatics,
+.flashcard-subject-label.subject-custom-teal { color:#85c9c4; }
+
+.flashcard-subject-label.subject-legislation,
+.flashcard-subject-label.subject-custom-olive { color:#b8c98a; }
+
+.flashcard-subject-label.subject-writing,
+.flashcard-subject-label.subject-custom-coral { color:#e5a88f; }
 html[data-theme="light"] .flashcard-card { color:#1c2a3a; }
 html[data-theme="light"] .flashcard-card small { color:#405b76; }
+/* PALETA EXCLUSIVA DE MATÉRIAS — SEM VERDE */
+.flashcard-card.subject-palette-0 { background:#1e3554; border-color:#6595c8; }
+.flashcard-card.subject-palette-1 { background:#512833; border-color:#d16d80; }
+.flashcard-card.subject-palette-2 { background:#293d52; border-color:#789fca; }
+.flashcard-card.subject-palette-3 { background:#4b3820; border-color:#d6aa54; }
+.flashcard-card.subject-palette-4 { background:#3d2c59; border-color:#a68bd5; }
+.flashcard-card.subject-palette-5 { background:#30385c; border-color:#929de0; }
+.flashcard-card.subject-palette-6 { background:#4b2d43; border-color:#cb83b5; }
+.flashcard-card.subject-palette-7 { background:#503226; border-color:#d28b5c; }
+.flashcard-card.subject-palette-8 { background:#542d50; border-color:#c17eb0; }
+.flashcard-card.subject-palette-9 { background:#49352d; border-color:#c39a75; }
+.flashcard-card.subject-palette-10 { background:#2c3158; border-color:#879fd4; }
+.flashcard-card.subject-palette-11 { background:#59332b; border-color:#d98770; }
+.flashcard-card.subject-palette-12 { background:#403052; border-color:#b29bdc; }
+.flashcard-card.subject-palette-13 { background:#594052; border-color:#d18bbd; }
+.flashcard-card.subject-palette-14 { background:#49313c; border-color:#c77d91; }
+.flashcard-card.subject-palette-15 { background:#35445c; border-color:#91a9d1; }
+.flashcard-card.subject-palette-16 { background:#4b4025; border-color:#c9bb65; }
+.flashcard-card.subject-palette-17 { background:#56313b; border-color:#df8b9c; }
+.flashcard-card.subject-palette-18 { background:#303e50; border-color:#82a9c9; }
+.flashcard-card.subject-palette-19 { background:#49304a; border-color:#bd8bc9; }
+
+.flashcard-subject-label.subject-palette-0 { color:#91bde9; }
+.flashcard-subject-label.subject-palette-1 { color:#f0a0ad; }
+.flashcard-subject-label.subject-palette-2 { color:#a9c9df; }
+.flashcard-subject-label.subject-palette-3 { color:#f0ca7b; }
+.flashcard-subject-label.subject-palette-4 { color:#c5a9ee; }
+.flashcard-subject-label.subject-palette-5 { color:#aab4f0; }
+.flashcard-subject-label.subject-palette-6 { color:#e0a3d1; }
+.flashcard-subject-label.subject-palette-7 { color:#efa77c; }
+.flashcard-subject-label.subject-palette-8 { color:#e0a3d1; }
+.flashcard-subject-label.subject-palette-9 { color:#e2b995; }
+.flashcard-subject-label.subject-palette-10 { color:#a9bced; }
+.flashcard-subject-label.subject-palette-11 { color:#f0a08c; }
+.flashcard-subject-label.subject-palette-12 { color:#c6b0ed; }
+.flashcard-subject-label.subject-palette-13 { color:#e6a8d2; }
+.flashcard-subject-label.subject-palette-14 { color:#e5a2b3; }
+.flashcard-subject-label.subject-palette-15 { color:#b2c5e8; }
+.flashcard-subject-label.subject-palette-16 { color:#e3d77e; }
+.flashcard-subject-label.subject-palette-17 { color:#e5a2b3; }
+.flashcard-subject-label.subject-palette-18 { color:#a5c9df; }
+.flashcard-subject-label.subject-palette-19 { color:#d5a4df; }
+
+/* ===== SELETOR DE AMBIENTES ===== */
+.workspace-switcher {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 18px 0;
+  padding: 14px 16px;
+  border: 1px solid rgba(85, 150, 220, 0.22);
+  border-radius: 12px;
+  background: rgba(12, 27, 45, 0.82);
+}
+
+.workspace-switcher-label {
+  color: #9db5ce;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.3px;
+}
+
+.workspace-switcher-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.workspace-option {
+  padding: 10px 16px;
+  border: 1px solid rgba(130, 160, 190, 0.28);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.04);
+  color: #c5d3e2;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.workspace-option:hover {
+  border-color: #5596dc;
+  background: rgba(55, 115, 180, 0.15);
+}
+
+.workspace-option.active {
+  border-color: #5596dc;
+  background: rgba(55, 115, 180, 0.25);
+  color: #ffffff;
+  box-shadow: inset 0 0 0 1px rgba(85, 150, 220, 0.18);
+}
+
+@media (max-width: 600px) {
+  .workspace-switcher {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .workspace-switcher-options {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+}
+/* ===== CONTROLE DO EDITAL PCTO ===== */
+.pcto-only-tab[hidden],
+.pcto-only-page[hidden] {
+  display: none !important;
+}
+
+.curriculum-header {
+  margin-bottom: 18px;
+}
+
+.curriculum-header h2 {
+  font: 600 32px 'Barlow Condensed', sans-serif;
+  margin: 0 0 8px;
+}
+
+.curriculum-header > p.muted {
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.curriculum-overall {
+  margin-top: 24px;
+}
+
+.curriculum-overall-label {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+  color: #c8d8e8;
+  font-size: 11px;
+}
+
+.curriculum-progress-track {
+  height: 7px;
+  background: #263445;
+  overflow: hidden;
+}
+
+.curriculum-progress-track span {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: #5596dc;
+  transition: width .25s ease;
+}
+
+.curriculum-summary {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.curriculum-summary .panel {
+  padding: 16px;
+}
+
+.curriculum-summary strong {
+  display: block;
+  font: 600 25px 'Barlow Condensed', sans-serif;
+  color: #d9e9fa;
+}
+
+.curriculum-summary span {
+  color: #9eafc1;
+  font-size: 9px;
+  letter-spacing: 1px;
+}
+
+.curriculum-subjects {
+  display: grid;
+  gap: 12px;
+}
+
+.curriculum-subject {
+  border: 1px solid rgba(110, 150, 190, .22);
+  background: rgba(12, 20, 29, .92);
+}
+
+.curriculum-subject-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 17px 19px;
+  cursor: pointer;
+}
+
+.curriculum-subject-head h3 {
+  margin: 0;
+  color: #dce9f6;
+  font: 600 20px 'Barlow Condensed', sans-serif;
+}
+
+.curriculum-subject-head small {
+  display: block;
+  margin-top: 5px;
+  color: #93a7bc;
+  font-size: 10px;
+}
+
+.curriculum-subject-body {
+  padding: 0 19px 15px;
+}
+
+.curriculum-topic-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(145px, 190px);
+  align-items: center;
+  gap: 14px;
+  padding: 12px 0;
+  border-top: 1px solid rgba(255,255,255,.08);
+}
+
+.curriculum-topic-label {
+  color: #d0d9e3;
+  font-size: 11px;
+  line-height: 1.55;
+}
+
+.curriculum-topic-label small {
+  display: block;
+  color: #7f94aa;
+  margin-bottom: 3px;
+}
+
+.curriculum-topic-row select {
+  width: 100%;
+  padding: 9px;
+  color: #dce9f6;
+  background: #101a26;
+  border: 1px solid #344a60;
+  font: 10px Inter, sans-serif;
+}
+
+@media(max-width:600px) {
+  .curriculum-summary {
+    grid-template-columns: 1fr;
+  }
+
+  .curriculum-topic-row {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .curriculum-subject-head {
+    align-items: flex-start;
+  }
+}
