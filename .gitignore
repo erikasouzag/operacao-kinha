@@ -1,0 +1,19 @@
+# Backups locais
+backup-pcto-*/
+*.bak
+*.bak-*
+*.bak_*
+*.backup*
+*.antes-*
+*.verificacao
+
+# Arquivos e cache locais
+.wrangler/
+node_modules/
+.DS_Store
+Thumbs.db
+
+.dev.vars*
+!.dev.vars.example
+.env*
+!.env.example

@@ -4409,3 +4409,24 @@ html[data-theme="light"] .flashcard-card small { color:#405b76; }
     align-items: flex-start;
   }
 }
+
+
+/* CORRECAO MOBILE - ABA QUESTOES */
+@media (max-width: 760px) {
+  #page-questions .questions-dashboard-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+    grid-template-rows: auto;
+    width: 100%;
+  }
+
+  #page-questions .questions-dashboard-grid > *,
+  #page-questions .questions-form-wide,
+  #page-questions .questions-chart-slot,
+  #page-questions .questions-goal-slot {
+    grid-column: 1 !important;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+  }
+}
+/* FIM DA CORRECAO MOBILE - ABA QUESTOES */

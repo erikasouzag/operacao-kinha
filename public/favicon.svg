@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect x="2" y="2" width="60" height="60" rx="10"
+        fill="#10243b" stroke="#8da9c5" stroke-width="1.5"/>
+  <path d="M13 13H51V42L32 54 13 42Z"
+        fill="none" stroke="#8da9c5" stroke-width="1.5"/>
+  <text x="32" y="37" text-anchor="middle"
+        font-family="Georgia,serif" font-size="23"
+        font-weight="bold" letter-spacing="-2"
+        fill="#e1e8f0">F</text>
+</svg>
