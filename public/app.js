@@ -1229,7 +1229,7 @@ function renderCurriculum() {
       <div class="curriculum-topic">
         <div class="curriculum-topic-row">
           <span class="curriculum-topic-label">${label}</span>
-          <select class="curriculum-status"
+          <select class="curriculum-status status-${currentStatus}"
             data-curriculum-id="${id}"
             aria-label="Status: ${label}">
             ${statuses.map(([value, text]) => `

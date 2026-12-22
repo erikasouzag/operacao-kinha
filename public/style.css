@@ -4430,3 +4430,87 @@ html[data-theme="light"] .flashcard-card small { color:#405b76; }
   }
 }
 /* FIM DA CORRECAO MOBILE - ABA QUESTOES */
+
+
+/* CORES DOS STATUS PCTO - RUMO A FARDA */
+
+.curriculum-topic-row select.curriculum-status {
+  font-weight: 700;
+  border-width: 1px;
+  border-style: solid;
+  border-radius: 7px;
+  transition: background-color .2s ease, border-color .2s ease;
+}
+
+.curriculum-topic-row select.curriculum-status.status-pending {
+  color: #cbd5e1;
+  background-color: #273342;
+  border-color: #64748b;
+}
+
+.curriculum-topic-row select.curriculum-status.status-studying {
+  color: #93c5fd;
+  background-color: #172f4d;
+  border-color: #3b82f6;
+}
+
+.curriculum-topic-row select.curriculum-status.status-studied {
+  color: #67e8f9;
+  background-color: #123642;
+  border-color: #0891b2;
+}
+
+.curriculum-topic-row select.curriculum-status.status-revised {
+  color: #c4b5fd;
+  background-color: #30264b;
+  border-color: #8b5cf6;
+}
+
+.curriculum-topic-row select.curriculum-status.status-difficulty {
+  color: #fca5a5;
+  background-color: #48252b;
+  border-color: #ef4444;
+}
+
+.curriculum-topic-row select.curriculum-status:focus {
+  outline: 2px solid rgba(147, 197, 253, .35);
+  outline-offset: 2px;
+}
+
+.curriculum-topic-row select.curriculum-status option {
+  color: #dce9f6;
+  background-color: #101a26;
+}
+
+
+/* CORRECAO DE ESPECIFICIDADE DOS STATUS PCTO */
+
+html[data-theme="dark"] .curriculum-topic-row select.curriculum-status.status-pending {
+  color: #cbd5e1 !important;
+  background-color: #273342 !important;
+  border-color: #64748b !important;
+}
+
+html[data-theme="dark"] .curriculum-topic-row select.curriculum-status.status-studying {
+  color: #93c5fd !important;
+  background-color: #172f4d !important;
+  border-color: #3b82f6 !important;
+}
+
+html[data-theme="dark"] .curriculum-topic-row select.curriculum-status.status-studied {
+  color: #67e8f9 !important;
+  background-color: #123642 !important;
+  border-color: #0891b2 !important;
+}
+
+html[data-theme="dark"] .curriculum-topic-row select.curriculum-status.status-revised {
+  color: #c4b5fd !important;
+  background-color: #30264b !important;
+  border-color: #8b5cf6 !important;
+}
+
+html[data-theme="dark"] .curriculum-topic-row select.curriculum-status.status-difficulty {
+  color: #fca5a5 !important;
+  background-color: #48252b !important;
+  border-color: #ef4444 !important;
+}
